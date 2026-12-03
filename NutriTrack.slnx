@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="NutriTrack.Desktop/NutriTrack.Desktop.csproj" />
+  <Project Path="NutriTrack.Shared/NutriTrack.Shared.csproj" />
+  <Project Path="NutriTrack.Worker/NutriTrack.Worker.csproj" />
+</Solution>
