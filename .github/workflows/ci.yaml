@@ -1,0 +1,72 @@
+name: CI & Build
+
+on:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - "**"
+
+jobs:
+  build:
+    name: Lint, Test and Build
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+          cache: true
+          cache-dependency-path: "**/*.csproj"
+
+      - name: Install MAUI Windows Workload
+        run: dotnet workload install maui-windows
+
+      - name: Restore Dependencies
+        run: dotnet restore NutriTrack.slnx
+
+      - name: Verify Code Formatting
+        run: dotnet format NutriTrack.slnx --verify-no-changes --no-restore
+
+      - name: Build Solution
+        run: dotnet build NutriTrack.slnx --configuration Release --no-restore
+
+      - name: Run Unit Tests
+        run: dotnet test NutriTrack.Tests/NutriTrack.Tests.csproj --configuration Release --no-build --verbosity normal
+
+      - name: Extract Version Metadata
+        id: meta
+        shell: pwsh
+        run: |
+          $shortSha = "${{ github.sha }}".Substring(0, 7)
+          echo "commit=$shortSha" >> $env:GITHUB_OUTPUT
+          if ("${{ github.ref }}".StartsWith("refs/tags/")) {
+            echo "version=${{ github.ref_name }}" >> $env:GITHUB_OUTPUT
+          } else {
+            echo "version=dev-$shortSha" >> $env:GITHUB_OUTPUT
+          }
+
+      - name: Publish Worker Service Binary
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        run: |
+          dotnet publish NutriTrack.Worker/NutriTrack.Worker.csproj `
+            --configuration Release `
+            --runtime win-x64 `
+            --self-contained false `
+            -p:Version=${{ steps.meta.outputs.version }} `
+            --output ./artifacts/worker
+
+      - name: Upload Worker Artifact
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: nutritrack-worker-${{ steps.meta.outputs.version }}
+          path: ./artifacts/worker
+          retention-days: 14
