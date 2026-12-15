@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NutriTrack.Shared")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+65723f35ef116febbea7cb8b6909734c58d2b702")]
 [assembly: System.Reflection.AssemblyProductAttribute("NutriTrack.Shared")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NutriTrack.Shared")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

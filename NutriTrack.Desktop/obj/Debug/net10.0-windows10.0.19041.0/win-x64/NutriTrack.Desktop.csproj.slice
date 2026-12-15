@@ -54,7 +54,7 @@ TemporaryDependencyNodeTargetIdentifier=net10.0-windows10.0.19041.0
 /warnaserror+:NU1605,SYSLIB0011
 
 [sourceFiles]
-<NUGET>/microsoft.windowsappsdk/1.7.250909003/include/
+C:/Users/0xuse/AppData/Local/Temp/cursor-sandbox-cache/59099d476bade96aa2132786591dd904/nuget/microsoft.windowsappsdk/1.7.250909003/include/
  UndockedRegFreeWinRT-AutoInitializer.cs
  WindowsAppRuntimeAutoInitializer.cs
 obj/Debug/net10.0-windows10.0.19041.0/win-x64/
@@ -70,32 +70,40 @@ MauiProgram.cs
 [frameworkPacks]
 Microsoft.NETCore.App.Ref
 
+[frameworkAnalyzerReferences]
+interceptorsNamespaces=Microsoft.Extensions.Validation.Generated;Microsoft.Maui.Controls.Generated
+frameworkPacks=Microsoft.NETCore.App.Ref
+Microsoft.NETCore.App.Ref/Microsoft.Interop.ComInterfaceGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.JavaScript.JSImportGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.LibraryImportGenerator.dll
+Microsoft.NETCore.App.Ref/Microsoft.Interop.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/System.Text.Json.SourceGeneration.dll
+Microsoft.NETCore.App.Ref/System.Text.RegularExpressions.Generator.dll
+
 [metadataReferences]
 ../NutriTrack.Shared/obj/Debug/net10.0/ref/NutriTrack.Shared.dll
-<NUGET>/
+C:/Users/0xuse/AppData/Local/Temp/cursor-sandbox-cache/59099d476bade96aa2132786591dd904/nuget/
  communitytoolkit.mvvm/8.4.2/lib/net8.0-windows10.0.17763/CommunityToolkit.Mvvm.dll
- microsoft.aspnetcore.connections.abstractions/11.0.0/lib/net10.0/Microsoft.AspNetCore.Connections.Abstractions.dll
- microsoft.aspnetcore.http.connections.client/11.0.0/lib/netstandard2.1/Microsoft.AspNetCore.Http.Connections.Client.dll
- microsoft.aspnetcore.http.connections.common/11.0.0/lib/netstandard2.0/Microsoft.AspNetCore.Http.Connections.Common.dll
- microsoft.aspnetcore.signalr.client.core/11.0.0/lib/netstandard2.1/Microsoft.AspNetCore.SignalR.Client.Core.dll
- microsoft.aspnetcore.signalr.client/11.0.0/lib/netstandard2.0/Microsoft.AspNetCore.SignalR.Client.dll
- microsoft.aspnetcore.signalr.common/11.0.0/lib/netstandard2.0/Microsoft.AspNetCore.SignalR.Common.dll
- microsoft.aspnetcore.signalr.protocols.json/11.0.0/lib/netstandard2.0/Microsoft.AspNetCore.SignalR.Protocols.Json.dll
- microsoft.bcl.asyncinterfaces/11.0.0/lib/netstandard2.1/Microsoft.Bcl.AsyncInterfaces.dll
- microsoft.bcl.timeprovider/11.0.0/lib/net10.0/Microsoft.Bcl.TimeProvider.dll
+ microsoft.aspnetcore.connections.abstractions/10.0.16/lib/net10.0/Microsoft.AspNetCore.Connections.Abstractions.dll
+ microsoft.aspnetcore.http.connections.client/10.0.16/lib/net10.0/Microsoft.AspNetCore.Http.Connections.Client.dll
+ microsoft.aspnetcore.http.connections.common/10.0.16/lib/net10.0/Microsoft.AspNetCore.Http.Connections.Common.dll
+ microsoft.aspnetcore.signalr.client.core/10.0.16/lib/net10.0/Microsoft.AspNetCore.SignalR.Client.Core.dll
+ microsoft.aspnetcore.signalr.client/10.0.16/lib/net10.0/Microsoft.AspNetCore.SignalR.Client.dll
+ microsoft.aspnetcore.signalr.common/10.0.16/lib/net10.0/Microsoft.AspNetCore.SignalR.Common.dll
+ microsoft.aspnetcore.signalr.protocols.json/10.0.16/lib/net10.0/Microsoft.AspNetCore.SignalR.Protocols.Json.dll
  microsoft.extensions.configuration.abstractions/10.0.0/lib/net10.0/Microsoft.Extensions.Configuration.Abstractions.dll
  microsoft.extensions.configuration/10.0.0/lib/net10.0/Microsoft.Extensions.Configuration.dll
- microsoft.extensions.dependencyinjection.abstractions/11.0.0/lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
- microsoft.extensions.dependencyinjection/11.0.0/lib/net10.0/Microsoft.Extensions.DependencyInjection.dll
+ microsoft.extensions.dependencyinjection.abstractions/10.0.16/lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+ microsoft.extensions.dependencyinjection/10.0.16/lib/net10.0/Microsoft.Extensions.DependencyInjection.dll
  microsoft.extensions.diagnostics.abstractions/10.0.0/lib/net10.0/Microsoft.Extensions.Diagnostics.Abstractions.dll
- microsoft.extensions.features/11.0.0/lib/netstandard2.0/Microsoft.Extensions.Features.dll
+ microsoft.extensions.features/10.0.16/lib/net10.0/Microsoft.Extensions.Features.dll
  microsoft.extensions.fileproviders.abstractions/10.0.0/lib/net10.0/Microsoft.Extensions.FileProviders.Abstractions.dll
  microsoft.extensions.hosting.abstractions/10.0.0/lib/net10.0/Microsoft.Extensions.Hosting.Abstractions.dll
- microsoft.extensions.logging.abstractions/11.0.0/lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll
+ microsoft.extensions.logging.abstractions/10.0.16/lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll
  microsoft.extensions.logging.debug/10.0.0/lib/net10.0/Microsoft.Extensions.Logging.Debug.dll
- microsoft.extensions.logging/11.0.0/lib/net10.0/Microsoft.Extensions.Logging.dll
- microsoft.extensions.options/11.0.0/lib/net10.0/Microsoft.Extensions.Options.dll
- microsoft.extensions.primitives/11.0.0/lib/net10.0/Microsoft.Extensions.Primitives.dll
+ microsoft.extensions.logging/10.0.16/lib/net10.0/Microsoft.Extensions.Logging.dll
+ microsoft.extensions.options/10.0.16/lib/net10.0/Microsoft.Extensions.Options.dll
+ microsoft.extensions.primitives/10.0.16/lib/net10.0/Microsoft.Extensions.Primitives.dll
  microsoft.graphics.win2d/1.3.2/lib/net6.0-windows10.0.19041.0/Microsoft.Graphics.Canvas.Interop.dll
  microsoft.io.recyclablememorystream/3.0.1/lib/net6.0/Microsoft.IO.RecyclableMemoryStream.dll
  microsoft.maui.controls.core/10.0.20/lib/net10.0-windows10.0.19041/Microsoft.Maui.Controls.dll
@@ -134,28 +142,21 @@ Microsoft.NETCore.App.Ref
   Microsoft.Windows.Widgets.Projection.dll
   Microsoft.WindowsAppRuntime.Bootstrap.Net.dll
   Microsoft.WinUI.dll
- system.diagnostics.diagnosticsource/11.0.0/lib/net10.0/System.Diagnostics.DiagnosticSource.dll
- system.io.pipelines/11.0.0/lib/net10.0/System.IO.Pipelines.dll
- system.net.serversentevents/11.0.0/lib/net10.0/System.Net.ServerSentEvents.dll
- system.text.encodings.web/11.0.0/lib/net10.0/System.Text.Encodings.Web.dll
- system.text.json/11.0.0/lib/net10.0/System.Text.Json.dll
- system.threading.channels/11.0.0/lib/net10.0/System.Threading.Channels.dll
 
 [analyzerReferences]
 <NETSDK>/Sdks/Microsoft.NET.Sdk/analyzers/
  Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll
  Microsoft.CodeAnalysis.NetAnalyzers.dll
-<NUGET>/
+C:/Users/0xuse/AppData/Local/Temp/cursor-sandbox-cache/59099d476bade96aa2132786591dd904/nuget/
  communitytoolkit.mvvm/8.4.2/analyzers/dotnet/roslyn5.0/cs/
   CommunityToolkit.Mvvm.CodeFixers.dll
   CommunityToolkit.Mvvm.SourceGenerators.dll
- microsoft.extensions.logging.abstractions/11.0.0/analyzers/dotnet/roslyn4.4/cs/Microsoft.Extensions.Logging.Generators.dll
- microsoft.extensions.options/11.0.0/analyzers/dotnet/roslyn4.4/cs/Microsoft.Extensions.Options.SourceGeneration.dll
+ microsoft.extensions.logging.abstractions/10.0.16/analyzers/dotnet/roslyn4.4/cs/Microsoft.Extensions.Logging.Generators.dll
+ microsoft.extensions.options/10.0.16/analyzers/dotnet/roslyn4.4/cs/Microsoft.Extensions.Options.SourceGeneration.dll
  microsoft.maui.controls.build.tasks/10.0.20/buildTransitive/netstandard2.0/
   Microsoft.Maui.Controls.BindingSourceGen.dll
   Microsoft.Maui.Controls.SourceGen.dll
  microsoft.windows.sdk.net.ref/10.0.19041.57/analyzers/dotnet/cs/WinRT.SourceGenerator.dll
- system.text.json/11.0.0/analyzers/dotnet/roslyn4.4/cs/System.Text.Json.SourceGeneration.dll
 
 [sdkAnalyzerConfigPolicy]
 Microsoft.NET.Sdk/analyzers

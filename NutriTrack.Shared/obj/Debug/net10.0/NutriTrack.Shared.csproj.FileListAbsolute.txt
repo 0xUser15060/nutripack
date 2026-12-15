@@ -1,0 +1,12 @@
+D:\Projects\Personnal\nutripack\NutriTrack.Shared\bin\Debug\net10.0\NutriTrack.Shared.deps.json
+D:\Projects\Personnal\nutripack\NutriTrack.Shared\bin\Debug\net10.0\NutriTrack.Shared.dll
+D:\Projects\Personnal\nutripack\NutriTrack.Shared\bin\Debug\net10.0\NutriTrack.Shared.pdb
+D:\Projects\Personnal\nutripack\NutriTrack.Shared\obj\Debug\net10.0\NutriTrack.Shared.GeneratedMSBuildEditorConfig.editorconfig
+D:\Projects\Personnal\nutripack\NutriTrack.Shared\obj\Debug\net10.0\NutriTrack.Shared.AssemblyInfoInputs.cache
+D:\Projects\Personnal\nutripack\NutriTrack.Shared\obj\Debug\net10.0\NutriTrack.Shared.AssemblyInfo.cs
+D:\Projects\Personnal\nutripack\NutriTrack.Shared\obj\Debug\net10.0\NutriTrack.Shared.csproj.CoreCompileInputs.cache
+D:\Projects\Personnal\nutripack\NutriTrack.Shared\obj\Debug\net10.0\NutriTrack.Shared.sourcelink.json
+D:\Projects\Personnal\nutripack\NutriTrack.Shared\obj\Debug\net10.0\NutriTrack.Shared.dll
+D:\Projects\Personnal\nutripack\NutriTrack.Shared\obj\Debug\net10.0\refint\NutriTrack.Shared.dll
+D:\Projects\Personnal\nutripack\NutriTrack.Shared\obj\Debug\net10.0\NutriTrack.Shared.pdb
+D:\Projects\Personnal\nutripack\NutriTrack.Shared\obj\Debug\net10.0\ref\NutriTrack.Shared.dll
