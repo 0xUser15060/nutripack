@@ -31,5 +31,9 @@ public sealed class UpdateProfileInputValidator : AbstractValidator<UpdateProfil
 
         RuleFor(x => x.GoalType)
             .IsInEnum().WithMessage("Goal type is invalid.");
+
+        RuleFor(x => x.TargetWeightKg)
+            .InclusiveBetween(30, 350)
+            .WithMessage("Target weight must be between 30 and 350 kg.");
     }
 }

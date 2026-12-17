@@ -40,6 +40,5 @@ public enum AlertCode
 {
     ProteinGoalReached,
     CalorieCeiling,
-    PostWorkoutMeal,
-    ItemsNeedReview
+    PostWorkoutMeal
 }

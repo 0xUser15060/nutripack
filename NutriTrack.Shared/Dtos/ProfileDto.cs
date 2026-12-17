@@ -9,7 +9,8 @@ public record UpdateProfileInput(
     double WeightKg,
     double HeightCm,
     ActivityLevel ActivityLevel,
-    GoalType GoalType
+    GoalType GoalType,
+    double TargetWeightKg
 );
 
 public record UserProfileOutput(
@@ -32,6 +33,7 @@ public record GoalSnapshotOutput(
     double HeightCmSnapshot,
     ActivityLevel ActivityLevel,
     GoalType GoalType,
+    double TargetWeightKg,
     int Bmr,
     int Tdee,
     double ActivityFactor,
@@ -44,7 +46,13 @@ public record GoalSnapshotOutput(
     DateTime CreatedAtUtc
 );
 
+public record WeightPointOutput(
+    DateTime MeasuredAtUtc,
+    double WeightKg
+);
+
 public record ProfileOutput(
     UserProfileOutput User,
-    GoalSnapshotOutput ActiveGoal
+    GoalSnapshotOutput ActiveGoal,
+    List<WeightPointOutput> Weights
 );
