@@ -10,8 +10,5 @@ public class FoodReference
     public double CarbsPer100g { get; set; }
     public double FatsPer100g { get; set; }
 
-    public double? GramsPerPiece { get; set; }
-    public double? DensityGPerMl { get; set; }
-
     public List<FoodAlias> Aliases { get; set; } = new();
 }

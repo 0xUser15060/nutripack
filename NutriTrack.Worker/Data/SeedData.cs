@@ -49,6 +49,7 @@ public static class SeedData
             HeightCmSnapshot = 172,
             ActivityLevel = ActivityLevel.Moderate,
             GoalType = GoalType.Lose,
+            TargetWeightKg = 76.0,
             Bmr = 1800,
             Tdee = 2790,
             ActivityFactor = 1.55,
@@ -83,8 +84,6 @@ public static class SeedData
             double protein,
             double carbs,
             double fats,
-            double? gramsPerPiece,
-            double? densityGPerMl,
             params string[] normalizedAliases)
         {
             var foodId = Guid.Parse($"50000000-0000-0000-0000-{foodSeq++:D12}");
@@ -96,9 +95,7 @@ public static class SeedData
                 KcalPer100g = kcal,
                 ProteinPer100g = protein,
                 CarbsPer100g = carbs,
-                FatsPer100g = fats,
-                GramsPerPiece = gramsPerPiece,
-                DensityGPerMl = densityGPerMl
+                FatsPer100g = fats
             });
 
             foreach (string alias in normalizedAliases)
@@ -112,41 +109,41 @@ public static class SeedData
             }
         }
 
-        AddFood("Cooked chicken breast", 165, 31.0, 0.0, 3.6, 150, null, "chicken", "chicken breast", "cooked chicken");
-        AddFood("Cooked lean ground beef", 137, 26.0, 0.0, 3.5, 125, null, "ground beef", "beef", "steak");
-        AddFood("Cooked salmon fillet", 206, 22.0, 0.0, 13.0, 140, null, "salmon", "salmon fillet");
-        AddFood("Canned tuna in water", 116, 26.0, 0.0, 1.0, 140, null, "tuna", "canned tuna");
-        AddFood("Cooked cod fillet", 105, 23.0, 0.0, 0.9, 150, null, "cod", "white fish");
-        AddFood("Sliced ham", 107, 21.0, 1.0, 2.0, 40, null, "ham", "ham slice");
-        AddFood("Cooked whole egg", 145, 12.6, 0.7, 10.0, 60, null, "egg", "eggs", "whole egg");
-        AddFood("Cooked egg white", 52, 11.0, 0.7, 0.2, 33, null, "egg white", "egg whites");
+        AddFood("Cooked chicken breast", 165, 31.0, 0.0, 3.6, "chicken", "chicken breast", "cooked chicken");
+        AddFood("Cooked lean ground beef", 137, 26.0, 0.0, 3.5, "ground beef", "beef", "steak");
+        AddFood("Cooked salmon fillet", 206, 22.0, 0.0, 13.0, "salmon", "salmon fillet");
+        AddFood("Canned tuna in water", 116, 26.0, 0.0, 1.0, "tuna", "canned tuna");
+        AddFood("Cooked cod fillet", 105, 23.0, 0.0, 0.9, "cod", "white fish");
+        AddFood("Sliced ham", 107, 21.0, 1.0, 2.0, "ham", "ham slice");
+        AddFood("Cooked whole egg", 145, 12.6, 0.7, 10.0, "egg", "eggs", "whole egg");
+        AddFood("Cooked egg white", 52, 11.0, 0.7, 0.2, "egg white", "egg whites");
 
-        AddFood("Plain nonfat skyr", 63, 11.0, 4.0, 0.2, 125, 1.03, "skyr");
-        AddFood("Nonfat cottage cheese", 48, 8.0, 4.0, 0.2, 100, 1.03, "cottage cheese");
-        AddFood("Plain yogurt", 61, 4.3, 4.7, 2.5, 125, 1.03, "yogurt", "plain yogurt");
-        AddFood("Semi-skimmed milk", 46, 3.2, 4.8, 1.5, null, 1.03, "milk");
-        AddFood("Swiss cheese", 382, 28.0, 0.5, 29.0, 30, null, "swiss cheese", "emmental");
-        AddFood("Whey protein powder", 380, 78.0, 6.0, 4.5, 30, null, "whey", "protein powder");
+        AddFood("Plain nonfat skyr", 63, 11.0, 4.0, 0.2, "skyr");
+        AddFood("Nonfat cottage cheese", 48, 8.0, 4.0, 0.2, "cottage cheese");
+        AddFood("Plain yogurt", 61, 4.3, 4.7, 2.5, "yogurt", "plain yogurt");
+        AddFood("Semi-skimmed milk", 46, 3.2, 4.8, 1.5, "milk");
+        AddFood("Swiss cheese", 382, 28.0, 0.5, 29.0, "swiss cheese", "emmental");
+        AddFood("Whey protein powder", 380, 78.0, 6.0, 4.5, "whey", "protein powder");
 
-        AddFood("Cooked white rice", 130, 2.7, 28.0, 0.3, null, null, "rice", "white rice", "cooked rice");
-        AddFood("Cooked white pasta", 131, 5.0, 25.0, 1.1, null, null, "pasta", "spaghetti", "penne");
-        AddFood("Oat flakes", 379, 13.2, 67.7, 6.5, null, null, "oats", "oat flakes", "porridge");
-        AddFood("Whole wheat bread", 247, 9.0, 43.0, 3.2, 35, null, "bread", "whole wheat bread", "bread slice");
-        AddFood("Cooked potato", 86, 1.7, 20.0, 0.1, 150, null, "potato", "potatoes");
-        AddFood("Cooked sweet potato", 90, 2.0, 20.7, 0.1, 180, null, "sweet potato", "sweet potatoes");
-        AddFood("Cooked green lentils", 116, 9.0, 20.0, 0.4, null, null, "lentils", "cooked lentils");
+        AddFood("Cooked white rice", 130, 2.7, 28.0, 0.3, "rice", "white rice", "cooked rice");
+        AddFood("Cooked white pasta", 131, 5.0, 25.0, 1.1, "pasta", "spaghetti", "penne");
+        AddFood("Oat flakes", 379, 13.2, 67.7, 6.5, "oats", "oat flakes", "porridge");
+        AddFood("Whole wheat bread", 247, 9.0, 43.0, 3.2, "bread", "whole wheat bread", "bread slice");
+        AddFood("Cooked potato", 86, 1.7, 20.0, 0.1, "potato", "potatoes");
+        AddFood("Cooked sweet potato", 90, 2.0, 20.7, 0.1, "sweet potato", "sweet potatoes");
+        AddFood("Cooked green lentils", 116, 9.0, 20.0, 0.4, "lentils", "cooked lentils");
 
-        AddFood("Banana", 89, 1.1, 22.8, 0.3, 120, null, "banana", "bananas");
-        AddFood("Apple", 52, 0.3, 13.8, 0.2, 150, null, "apple", "apples");
-        AddFood("Cooked broccoli", 35, 2.4, 7.2, 0.4, null, null, "broccoli");
-        AddFood("Cooked green beans", 35, 1.9, 7.9, 0.1, null, null, "green beans");
-        AddFood("Cooked zucchini", 17, 1.2, 3.1, 0.3, 200, null, "zucchini");
-        AddFood("Tomato", 18, 0.9, 3.9, 0.2, 120, null, "tomato", "tomatoes");
+        AddFood("Banana", 89, 1.1, 22.8, 0.3, "banana", "bananas");
+        AddFood("Apple", 52, 0.3, 13.8, 0.2, "apple", "apples");
+        AddFood("Cooked broccoli", 35, 2.4, 7.2, 0.4, "broccoli");
+        AddFood("Cooked green beans", 35, 1.9, 7.9, 0.1, "green beans");
+        AddFood("Cooked zucchini", 17, 1.2, 3.1, 0.3, "zucchini");
+        AddFood("Tomato", 18, 0.9, 3.9, 0.2, "tomato", "tomatoes");
 
-        AddFood("Olive oil", 884, 0.0, 0.0, 100.0, 10, 0.91, "olive oil", "oil");
-        AddFood("Peanut butter", 588, 25.0, 20.0, 50.0, 15, null, "peanut butter");
-        AddFood("Almonds", 579, 21.2, 21.6, 49.9, 30, null, "almonds", "almond");
-        AddFood("Dark chocolate 85%", 592, 11.0, 22.0, 49.0, 10, null, "dark chocolate", "chocolate");
+        AddFood("Olive oil", 884, 0.0, 0.0, 100.0, "olive oil", "oil");
+        AddFood("Peanut butter", 588, 25.0, 20.0, 50.0, "peanut butter");
+        AddFood("Almonds", 579, 21.2, 21.6, 49.9, "almonds", "almond");
+        AddFood("Dark chocolate 85%", 592, 11.0, 22.0, 49.0, "dark chocolate", "chocolate");
 
         modelBuilder.Entity<FoodReference>().HasData(foods);
         modelBuilder.Entity<FoodAlias>().HasData(aliases);

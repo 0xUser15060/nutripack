@@ -59,10 +59,6 @@ public class AppDbContext : DbContext
             entity.Property(g => g.GoalType).HasConversion<string>();
         });
 
-        modelBuilder.Entity<Meal>()
-            .Property(m => m.Source)
-            .HasConversion<string>();
-
         modelBuilder.Entity<FoodReference>()
             .HasIndex(f => f.CanonicalName)
             .IsUnique();
@@ -83,6 +79,8 @@ public class AppDbContext : DbContext
 
         modelBuilder.Entity<MealItem>(entity =>
         {
+            entity.Property(i => i.Source).HasConversion<string>();
+
             entity.HasOne(i => i.Meal)
                   .WithMany(m => m.Items)
                   .HasForeignKey(i => i.MealId)

@@ -13,6 +13,7 @@ public class Goal
     public double HeightCmSnapshot { get; set; }
     public ActivityLevel ActivityLevel { get; set; }
     public GoalType GoalType { get; set; }
+    public double TargetWeightKg { get; set; }
 
     public int Bmr { get; set; }
     public int Tdee { get; set; }

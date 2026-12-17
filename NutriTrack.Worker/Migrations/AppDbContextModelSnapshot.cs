@@ -561,13 +561,7 @@ namespace NutriTrack.Worker.Migrations
                     b.Property<double>("CarbsPer100g")
                         .HasColumnType("REAL");
 
-                    b.Property<double?>("DensityGPerMl")
-                        .HasColumnType("REAL");
-
                     b.Property<double>("FatsPer100g")
-                        .HasColumnType("REAL");
-
-                    b.Property<double?>("GramsPerPiece")
                         .HasColumnType("REAL");
 
                     b.Property<double>("KcalPer100g")
@@ -590,7 +584,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Cooked chicken breast",
                             CarbsPer100g = 0.0,
                             FatsPer100g = 3.6000000000000001,
-                            GramsPerPiece = 150.0,
                             KcalPer100g = 165.0,
                             ProteinPer100g = 31.0
                         },
@@ -600,7 +593,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Cooked lean ground beef",
                             CarbsPer100g = 0.0,
                             FatsPer100g = 3.5,
-                            GramsPerPiece = 125.0,
                             KcalPer100g = 137.0,
                             ProteinPer100g = 26.0
                         },
@@ -610,7 +602,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Cooked salmon fillet",
                             CarbsPer100g = 0.0,
                             FatsPer100g = 13.0,
-                            GramsPerPiece = 140.0,
                             KcalPer100g = 206.0,
                             ProteinPer100g = 22.0
                         },
@@ -620,7 +611,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Canned tuna in water",
                             CarbsPer100g = 0.0,
                             FatsPer100g = 1.0,
-                            GramsPerPiece = 140.0,
                             KcalPer100g = 116.0,
                             ProteinPer100g = 26.0
                         },
@@ -630,7 +620,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Cooked cod fillet",
                             CarbsPer100g = 0.0,
                             FatsPer100g = 0.90000000000000002,
-                            GramsPerPiece = 150.0,
                             KcalPer100g = 105.0,
                             ProteinPer100g = 23.0
                         },
@@ -640,7 +629,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Sliced ham",
                             CarbsPer100g = 1.0,
                             FatsPer100g = 2.0,
-                            GramsPerPiece = 40.0,
                             KcalPer100g = 107.0,
                             ProteinPer100g = 21.0
                         },
@@ -650,7 +638,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Cooked whole egg",
                             CarbsPer100g = 0.69999999999999996,
                             FatsPer100g = 10.0,
-                            GramsPerPiece = 60.0,
                             KcalPer100g = 145.0,
                             ProteinPer100g = 12.6
                         },
@@ -660,7 +647,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Cooked egg white",
                             CarbsPer100g = 0.69999999999999996,
                             FatsPer100g = 0.20000000000000001,
-                            GramsPerPiece = 33.0,
                             KcalPer100g = 52.0,
                             ProteinPer100g = 11.0
                         },
@@ -669,9 +655,7 @@ namespace NutriTrack.Worker.Migrations
                             Id = new Guid("50000000-0000-0000-0000-000000000009"),
                             CanonicalName = "Plain nonfat skyr",
                             CarbsPer100g = 4.0,
-                            DensityGPerMl = 1.03,
                             FatsPer100g = 0.20000000000000001,
-                            GramsPerPiece = 125.0,
                             KcalPer100g = 63.0,
                             ProteinPer100g = 11.0
                         },
@@ -680,9 +664,7 @@ namespace NutriTrack.Worker.Migrations
                             Id = new Guid("50000000-0000-0000-0000-000000000010"),
                             CanonicalName = "Nonfat cottage cheese",
                             CarbsPer100g = 4.0,
-                            DensityGPerMl = 1.03,
                             FatsPer100g = 0.20000000000000001,
-                            GramsPerPiece = 100.0,
                             KcalPer100g = 48.0,
                             ProteinPer100g = 8.0
                         },
@@ -691,9 +673,7 @@ namespace NutriTrack.Worker.Migrations
                             Id = new Guid("50000000-0000-0000-0000-000000000011"),
                             CanonicalName = "Plain yogurt",
                             CarbsPer100g = 4.7000000000000002,
-                            DensityGPerMl = 1.03,
                             FatsPer100g = 2.5,
-                            GramsPerPiece = 125.0,
                             KcalPer100g = 61.0,
                             ProteinPer100g = 4.2999999999999998
                         },
@@ -702,7 +682,6 @@ namespace NutriTrack.Worker.Migrations
                             Id = new Guid("50000000-0000-0000-0000-000000000012"),
                             CanonicalName = "Semi-skimmed milk",
                             CarbsPer100g = 4.7999999999999998,
-                            DensityGPerMl = 1.03,
                             FatsPer100g = 1.5,
                             KcalPer100g = 46.0,
                             ProteinPer100g = 3.2000000000000002
@@ -713,7 +692,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Swiss cheese",
                             CarbsPer100g = 0.5,
                             FatsPer100g = 29.0,
-                            GramsPerPiece = 30.0,
                             KcalPer100g = 382.0,
                             ProteinPer100g = 28.0
                         },
@@ -723,7 +701,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Whey protein powder",
                             CarbsPer100g = 6.0,
                             FatsPer100g = 4.5,
-                            GramsPerPiece = 30.0,
                             KcalPer100g = 380.0,
                             ProteinPer100g = 78.0
                         },
@@ -760,7 +737,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Whole wheat bread",
                             CarbsPer100g = 43.0,
                             FatsPer100g = 3.2000000000000002,
-                            GramsPerPiece = 35.0,
                             KcalPer100g = 247.0,
                             ProteinPer100g = 9.0
                         },
@@ -770,7 +746,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Cooked potato",
                             CarbsPer100g = 20.0,
                             FatsPer100g = 0.10000000000000001,
-                            GramsPerPiece = 150.0,
                             KcalPer100g = 86.0,
                             ProteinPer100g = 1.7
                         },
@@ -780,7 +755,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Cooked sweet potato",
                             CarbsPer100g = 20.699999999999999,
                             FatsPer100g = 0.10000000000000001,
-                            GramsPerPiece = 180.0,
                             KcalPer100g = 90.0,
                             ProteinPer100g = 2.0
                         },
@@ -799,7 +773,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Banana",
                             CarbsPer100g = 22.800000000000001,
                             FatsPer100g = 0.29999999999999999,
-                            GramsPerPiece = 120.0,
                             KcalPer100g = 89.0,
                             ProteinPer100g = 1.1000000000000001
                         },
@@ -809,7 +782,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Apple",
                             CarbsPer100g = 13.800000000000001,
                             FatsPer100g = 0.20000000000000001,
-                            GramsPerPiece = 150.0,
                             KcalPer100g = 52.0,
                             ProteinPer100g = 0.29999999999999999
                         },
@@ -837,7 +809,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Cooked zucchini",
                             CarbsPer100g = 3.1000000000000001,
                             FatsPer100g = 0.29999999999999999,
-                            GramsPerPiece = 200.0,
                             KcalPer100g = 17.0,
                             ProteinPer100g = 1.2
                         },
@@ -847,7 +818,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Tomato",
                             CarbsPer100g = 3.8999999999999999,
                             FatsPer100g = 0.20000000000000001,
-                            GramsPerPiece = 120.0,
                             KcalPer100g = 18.0,
                             ProteinPer100g = 0.90000000000000002
                         },
@@ -856,9 +826,7 @@ namespace NutriTrack.Worker.Migrations
                             Id = new Guid("50000000-0000-0000-0000-000000000028"),
                             CanonicalName = "Olive oil",
                             CarbsPer100g = 0.0,
-                            DensityGPerMl = 0.91000000000000003,
                             FatsPer100g = 100.0,
-                            GramsPerPiece = 10.0,
                             KcalPer100g = 884.0,
                             ProteinPer100g = 0.0
                         },
@@ -868,7 +836,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Peanut butter",
                             CarbsPer100g = 20.0,
                             FatsPer100g = 50.0,
-                            GramsPerPiece = 15.0,
                             KcalPer100g = 588.0,
                             ProteinPer100g = 25.0
                         },
@@ -878,7 +845,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Almonds",
                             CarbsPer100g = 21.600000000000001,
                             FatsPer100g = 49.899999999999999,
-                            GramsPerPiece = 30.0,
                             KcalPer100g = 579.0,
                             ProteinPer100g = 21.199999999999999
                         },
@@ -888,7 +854,6 @@ namespace NutriTrack.Worker.Migrations
                             CanonicalName = "Dark chocolate 85%",
                             CarbsPer100g = 22.0,
                             FatsPer100g = 49.0,
-                            GramsPerPiece = 10.0,
                             KcalPer100g = 592.0,
                             ProteinPer100g = 11.0
                         });
@@ -945,6 +910,9 @@ namespace NutriTrack.Worker.Migrations
                     b.Property<double>("TargetProteinGrams")
                         .HasColumnType("REAL");
 
+                    b.Property<double>("TargetWeightKg")
+                        .HasColumnType("REAL");
+
                     b.Property<int>("Tdee")
                         .HasColumnType("INTEGER");
 
@@ -978,6 +946,7 @@ namespace NutriTrack.Worker.Migrations
                             TargetFatsGrams = 65.599999999999994,
                             TargetKcal = 2290,
                             TargetProteinGrams = 164.0,
+                            TargetWeightKg = 76.0,
                             Tdee = 2790,
                             UserId = new Guid("10000000-0000-0000-0000-000000000001"),
                             WeightKgSnapshot = 82.0
@@ -994,14 +963,6 @@ namespace NutriTrack.Worker.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("EatenAtUtc")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("RawText")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Source")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
@@ -1039,16 +1000,10 @@ namespace NutriTrack.Worker.Migrations
                     b.Property<Guid>("MealId")
                         .HasColumnType("TEXT");
 
-                    b.Property<bool>("NeedsReview")
-                        .HasColumnType("INTEGER");
-
                     b.Property<double>("ProteinGrams")
                         .HasColumnType("REAL");
 
-                    b.Property<double>("Quantity")
-                        .HasColumnType("REAL");
-
-                    b.Property<string>("Unit")
+                    b.Property<string>("Source")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
