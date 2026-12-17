@@ -9,7 +9,12 @@
     <ProjectReference Include="..\NutriTrack.Shared\NutriTrack.Shared.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <None Update=".env" Condition="Exists('.env')" CopyToOutputDirectory="PreserveNewest" />
+    <None Update=".env.example" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="DotNetEnv" Version="3.2.0" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.*">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
