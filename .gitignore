@@ -10,10 +10,18 @@ obj/
 *.sln.docstates
 TestResults/
 BenchmarkDotNet.Artifacts/
+artifacts/
+publish/
+coverage/
+*.binlog
+*.log
+*.nupkg
+*.snupkg
 
 .env
 .env.*
 !.env.example
+secrets.json
 .config.example.yaml
 !.config.yaml
 appsettings.Development.json
