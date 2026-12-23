@@ -19,7 +19,8 @@ public static class SeedData
             Id = DefaultUserId,
             Username = "alex",
             Email = "alex@nutritrack.local",
-            PasswordHash = "AQAAAAIAAYagAAAAELJHNWY86ksSCy8Pg1Wje+S4raiWjRIB8F79a1oCPBfb8UR9fsFzmti44JWJeGKRxA==",
+            // Local demo password: Demo1234!
+            PasswordHash = "AQAAAAIAAYagAAAAEBA3GDjMrPrn9HBEIqgE1PxMtv6SdmpOr8LnjBZujid8SVRhGAC8ma0NO5L0kpf3rg==",
             Sex = BiologicalSex.Male,
             BirthDate = new DateOnly(2006, 5, 15),
             CreatedAtUtc = SeedTimestamp,
