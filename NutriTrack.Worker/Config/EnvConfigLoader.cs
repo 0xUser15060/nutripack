@@ -1,5 +1,5 @@
 using DotNetEnv;
-using NutriTrack.Worker.Options;
+using Microsoft.Extensions.Options;
 
 namespace NutriTrack.Worker.Config;
 
@@ -34,26 +34,9 @@ public static class EnvConfigLoader
             TimeoutSeconds = GetPositiveInt("AI_TIMEOUT_SECONDS", 15)
         };
 
-        services.Configure<WorkerOptions>(opts =>
-        {
-            opts.ListenUrl = worker.ListenUrl;
-            opts.DatabasePath = worker.DatabasePath;
-            opts.ServiceName = worker.ServiceName;
-        });
-
-        services.Configure<CoachOptions>(opts =>
-        {
-            opts.IntervalSeconds = coach.IntervalSeconds;
-        });
-
-        services.Configure<AiOptions>(opts =>
-        {
-            opts.Provider = ai.Provider;
-            opts.Model = ai.Model;
-            opts.BaseUrl = ai.BaseUrl;
-            opts.ApiKey = ai.ApiKey;
-            opts.TimeoutSeconds = ai.TimeoutSeconds;
-        });
+        services.AddSingleton(Options.Create(worker));
+        services.AddSingleton(Options.Create(coach));
+        services.AddSingleton(Options.Create(ai));
 
         return worker;
     }
