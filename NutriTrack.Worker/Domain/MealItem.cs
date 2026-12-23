@@ -9,15 +9,12 @@ public class MealItem
     public Guid? FoodReferenceId { get; set; }
 
     public string DisplayName { get; set; } = string.Empty;
-    public double Grams { get; set; }
+    public decimal Grams { get; set; }
 
     public int Kcal { get; set; }
-    public double ProteinGrams { get; set; }
-    public double CarbsGrams { get; set; }
-    public double FatsGrams { get; set; }
+    public decimal ProteinGrams { get; set; }
+    public decimal CarbsGrams { get; set; }
+    public decimal FatsGrams { get; set; }
 
-    public FoodDataSource Source { get; set; } = FoodDataSource.Local;
-
-    public Meal? Meal { get; set; }
-    public FoodReference? FoodReference { get; set; }
+    public SourceData Source { get; set; } = SourceData.Local;
 }
