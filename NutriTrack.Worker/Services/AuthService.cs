@@ -1,4 +1,3 @@
-using Microsoft.EntityFrameworkCore;
 using NutriTrack.Shared.Dtos;
 using NutriTrack.Shared.Enums;
 using NutriTrack.Worker.Domain;
