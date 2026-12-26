@@ -25,15 +25,18 @@ public sealed class MealItemRepository : IMealItemRepository
             .ToListAsync(ct);
 
 
-    // Retrieves a food item by its ID.
+    // Retrieves a food item by its ID, only if its meal belongs to this user.
     //
     //   SELECT * FROM MealItems
     //   WHERE id = @itemId
+    //     AND EXISTS (
+    //         SELECT 1 FROM Meals
+    //         WHERE Meals.id = MealItems.meal_id
+    //           AND Meals.user_id = @userId
+    //     )
     //   LIMIT 1;
-    public Task<MealItem?> GetByIdAsync(Guid itemId, CancellationToken ct = default)
-        => _db.MealItems
-            .AsNoTracking()
-            .FirstOrDefaultAsync(i => i.Id == itemId, ct);
+    public Task<MealItem?> GetByIdAsync(Guid userId, Guid itemId, CancellationToken ct = default)
+        => OwnedItem(userId, itemId).AsNoTracking().FirstOrDefaultAsync(ct);
 
 
     // Adds a food item to a meal.
@@ -56,7 +59,7 @@ public sealed class MealItemRepository : IMealItemRepository
         => _db.InsertAsync(items, ct);
 
 
-    // Updates a food item.
+    // Updates a food item, only if its meal belongs to this user.
     //
     //   UPDATE MealItems
     //   SET food_reference_id = @foodReferenceId,
@@ -67,10 +70,14 @@ public sealed class MealItemRepository : IMealItemRepository
     //       carbs_g = @carbs,
     //       fats_g = @fats,
     //       source = @source
-    //   WHERE id = @itemId;
-    public async Task<bool> UpdateAsync(MealItem item, CancellationToken ct = default)
-        => await _db.MealItems
-            .Where(i => i.Id == item.Id)
+    //   WHERE id = @itemId
+    //     AND EXISTS (
+    //         SELECT 1 FROM Meals
+    //         WHERE Meals.id = MealItems.meal_id
+    //           AND Meals.user_id = @userId
+    //     );
+    public async Task<bool> UpdateAsync(Guid userId, MealItem item, CancellationToken ct = default)
+        => await OwnedItem(userId, item.Id)
             .ExecuteUpdateAsync(set => set
                 .SetProperty(i => i.FoodReferenceId, item.FoodReferenceId)
                 .SetProperty(i => i.DisplayName, item.DisplayName)
@@ -82,12 +89,19 @@ public sealed class MealItemRepository : IMealItemRepository
                 .SetProperty(i => i.Source, item.Source), ct) == 1;
 
 
-    // Deletes a food item by its ID.
+    // Deletes a food item by its ID, only if its meal belongs to this user.
     //
     //   DELETE FROM MealItems
-    //   WHERE id = @itemId;
-    public async Task<bool> DeleteAsync(Guid itemId, CancellationToken ct = default)
-        => await _db.MealItems
-            .Where(i => i.Id == itemId)
-            .ExecuteDeleteAsync(ct) == 1;
+    //   WHERE id = @itemId
+    //     AND EXISTS (
+    //         SELECT 1 FROM Meals
+    //         WHERE Meals.id = MealItems.meal_id
+    //           AND Meals.user_id = @userId
+    //     );
+    public async Task<bool> DeleteAsync(Guid userId, Guid itemId, CancellationToken ct = default)
+        => await OwnedItem(userId, itemId).ExecuteDeleteAsync(ct) == 1;
+
+
+    private IQueryable<MealItem> OwnedItem(Guid userId, Guid itemId)
+        => _db.MealItems.Where(i => i.Id == itemId && _db.Meals.Any(m => m.Id == i.MealId && m.UserId == userId));
 }
