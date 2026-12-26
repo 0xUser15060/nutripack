@@ -38,8 +38,7 @@ public sealed class RegisterInputValidator : AbstractValidator<RegisterInput>
     {
         DateOnly today = DateOnly.FromDateTime(DateTime.Today);
 
-        return birthDate <= today.AddYears(-MinimumAge)        
-            && birthDate > today.AddYears(-(MaximumAge + 1));  
+        return birthDate <= today.AddYears(-MinimumAge) && birthDate > today.AddYears(-(MaximumAge + 1));  
     }
 }
 
