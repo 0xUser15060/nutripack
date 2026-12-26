@@ -1,9 +1,14 @@
+using System.Text.Json.Serialization;
+using NutriTrack.Shared.Enums;
+
 namespace NutriTrack.Shared.Dtos;
 
 public record RegisterInput(
     string Username,
     string Email,
-    string Password
+    string Password,
+    [property: JsonRequired] BiologicalSex Sex,
+    [property: JsonRequired] DateOnly BirthDate
 );
 
 public record LoginInput(
@@ -12,7 +17,7 @@ public record LoginInput(
 );
 
 public record AuthOutput(
-    Guid UserID,
+    Guid UserId,
     string Username,
     string Email
 );

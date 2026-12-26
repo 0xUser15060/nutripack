@@ -15,9 +15,12 @@ public sealed class PasswordHasher
     public bool Verify(User user, string plainPassword)
     {
         if (string.IsNullOrWhiteSpace(user.PasswordHash))
-            return false;
-
+        {
+            return false; 
+        }
+           
         PasswordVerificationResult result = _inner.VerifyHashedPassword(user, user.PasswordHash, plainPassword);
-        return result is PasswordVerificationResult.Success or PasswordVerificationResult.SuccessRehashNeeded;
+
+        return result != PasswordVerificationResult.Failed;
     }
 }

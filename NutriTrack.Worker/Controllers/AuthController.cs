@@ -1,7 +1,8 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using NutriTrack.Shared.Dtos;
-using NutriTrack.Worker.Abstractions;
+using NutriTrack.Worker.Errors;
+using NutriTrack.Worker.Services.IServices;
 
 namespace NutriTrack.Worker.Controllers;
 
@@ -13,10 +14,7 @@ public sealed class AuthController : ControllerBase
     private readonly IValidator<RegisterInput> _registerValidator;
     private readonly IValidator<LoginInput> _loginValidator;
 
-    public AuthController(
-        IAuthService auth,
-        IValidator<RegisterInput> registerValidator,
-        IValidator<LoginInput> loginValidator)
+    public AuthController(IAuthService auth, IValidator<RegisterInput> registerValidator, IValidator<LoginInput> loginValidator)
     {
         _auth = auth;
         _registerValidator = registerValidator;
@@ -24,43 +22,22 @@ public sealed class AuthController : ControllerBase
     }
 
     [HttpPost("register")]
-    public async Task<IActionResult> Register(RegisterInput input, CancellationToken ct)
+    public async Task<ActionResult<AuthOutput>> Register(RegisterInput input, CancellationToken ct)
     {
-        IActionResult? invalid = await InvalidAsync(_registerValidator, input, ct);
-        if (invalid is not null)
-            return invalid;
+        await _registerValidator.ValidateOrThrowAsync(input, ct);
 
-        AuthOutput? created = await _auth.RegisterAsync(input, ct);
-        if (created is null)
-            return Conflict(new AppError(AppErrorCode.Conflict, "Username or email is already taken."));
+        AuthOutput created = await _auth.RegisterAsync(input, ct);
 
         return StatusCode(StatusCodes.Status201Created, created);
     }
 
     [HttpPost("login")]
-    public async Task<IActionResult> Login(LoginInput input, CancellationToken ct)
+    public async Task<ActionResult<AuthOutput>> Login(LoginInput input, CancellationToken ct)
     {
-        IActionResult? invalid = await InvalidAsync(_loginValidator, input, ct);
-        if (invalid is not null)
-            return invalid;
+        await _loginValidator.ValidateOrThrowAsync(input, ct);
 
-        AuthOutput? signedIn = await _auth.LoginAsync(input, ct);
-        if (signedIn is null)
-            return BadRequest(new AppError(AppErrorCode.Validation, "Invalid email or password."));
+        AuthOutput signedIn = await _auth.LoginAsync(input, ct);
 
         return Ok(signedIn);
-    }
-
-    private static async Task<IActionResult?> InvalidAsync<T>(
-        IValidator<T> validator,
-        T input,
-        CancellationToken ct)
-    {
-        FluentValidation.Results.ValidationResult result = await validator.ValidateAsync(input, ct);
-        if (result.IsValid)
-            return null;
-
-        string message = string.Join(" ", result.Errors.Select(error => error.ErrorMessage));
-        return new BadRequestObjectResult(new AppError(AppErrorCode.Validation, message));
     }
 }

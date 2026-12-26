@@ -5,6 +5,9 @@ namespace NutriTrack.Shared.Validators;
 
 public sealed class RegisterInputValidator : AbstractValidator<RegisterInput>
 {
+    private const int MinimumAge = 13;
+    private const int MaximumAge = 120;
+
     public RegisterInputValidator()
     {
         RuleFor(x => x.Username)
@@ -22,6 +25,21 @@ public sealed class RegisterInputValidator : AbstractValidator<RegisterInput>
             .NotEmpty().WithMessage("Password is required.")
             .MinimumLength(8).WithMessage("Password must be at least 8 characters.")
             .MaximumLength(128).WithMessage("Password must be at most 128 characters.");
+
+        RuleFor(x => x.Sex)
+            .IsInEnum().WithMessage("Sex must be male or female.");
+
+        RuleFor(x => x.BirthDate)
+            .Must(HaveAllowedAge)
+            .WithMessage($"Age must be between {MinimumAge} and {MaximumAge} years.");
+    }
+
+    private static bool HaveAllowedAge(DateOnly birthDate)
+    {
+        DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+
+        return birthDate <= today.AddYears(-MinimumAge)        
+            && birthDate > today.AddYears(-(MaximumAge + 1));  
     }
 }
 
