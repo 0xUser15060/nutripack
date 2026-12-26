@@ -16,6 +16,8 @@ public sealed class ActivityCatalogRepository : IActivityCatalogRepository
     //
     //   SELECT * FROM ActivityCatalogs
     //   ORDER BY label;
+    public Task<List<ActivityCatalog>> ListAsync(CancellationToken ct = default)
+        => _db.ActivityCatalogs.AsNoTracking().OrderBy(a => a.Label).ToListAsync(ct);
 
 
     // Retrieves an activity by its ID.
