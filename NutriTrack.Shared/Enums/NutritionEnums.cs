@@ -22,21 +22,21 @@ public enum GoalType
     Gain
 }
 
-public enum FoodDataSource
+public enum SourceData
 {
     Ai,
     Local,
     Manual
 }
 
-public enum AlertSeverity
+public enum SeverityAlert
 {
     Info,
     Warning,
     Critical
 }
 
-public enum AlertCode
+public enum CodeCoach
 {
     ProteinGoalReached,
     CalorieCeiling,
